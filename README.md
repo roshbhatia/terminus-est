@@ -16,6 +16,10 @@ Thanks to @dededecline for the great advice and @kh3dron for making the plate lo
 
 ---
 
+## Stacked acrylic build
+
+The 67-key version uses paired Space and Fn keys, a removable switch plate and a guarded hardware reset. The ordering guide lists each DXF, acrylic thickness and quantity. [SendCutSend order files and assembly](plate/acrylic/README.md) · [Interactive case review](docs/wraparound-plates.html#acrylic) · [Base and Fn keymap](docs/keymap.html)
+
 ## Gallery
 
 <details open>
