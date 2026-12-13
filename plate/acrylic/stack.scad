@@ -9,25 +9,29 @@ plate_t = 1.6002; // .063 in clear
 sheet_t = 2.9972; // .118 in
 ring_count = 4;
 guard_gap = 10;   // rigid spacers above the plate
-outer = [[-207,-87],[207,-87],[236,-45],[236,-13],[202,58],[107,82],
-         [-107,82],[-202,58],[-236,-13],[-236,-45]];
-inner = [[-201,-67],[201,-67],[222,-41],[222,-17],[190,46],[100,67],
-         [-100,67],[-190,46],[-222,-17],[-222,-41]];
+// Straight outer rails and a pocket around the shoulders of the carrier PCB.
+inner = [[-201,-65],[201,-65],[219.5,-40.3],[219.5,-16],[189.5,45.5],[99,65],
+         [-99,65],[-189.5,45.5],[-219.5,-16],[-219.5,-40.3]];
 mounts = [[-170,-74],[-48,-74],[48,-74],[170,-74],
           [-155,62.5],[-54,74],[54,74],[155,62.5]];
 guard_mounts = [mounts[1],mounts[2]];
 bootsel = [-3.487957,-47.967926]; // Pico footprint + (-3.5, -13.5)
 reset = [28,-73];
-guard = [[-56,-83],[56,-83],[56,-66],[39,-60],[15,-39],[-14,-39],[-20,-55],[-56,-65]];
+module rounded_box(x,y,w,h,r) {
+    translate([x+r,y+r]) offset(r=r) square([w-2*r,h-2*r]);
+}
 module holes(points, diameter) {
     for (p=points) translate(p) circle(d=diameter);
 }
 
 module profile(which) {
     mirror([0,1]) difference() {
-        if (which=="guard") polygon(guard);
+        if (which=="guard") union() {
+            rounded_box(-56,-83,112,22,3);
+            rounded_box(-17,-76,34,72,3); // cover the full Pico and leave the flanking caps free
+        }
         else if (which=="coupon") square([62,26], center=true);
-        else polygon(outer);
+        else rounded_box(-227,-87,454,168,6);
 
         if (which=="coupon") {
             // Left to right on the drawing: 13.85, 14.00 and 14.15 mm.
@@ -58,11 +62,11 @@ module layer(name, t, z, tint) {
     color(tint) translate([0,0,z]) linear_extrude(t) profile(name);
 }
 if (part=="assembly") {
-    layer("base",sheet_t,-plate_t-(ring_count+1)*sheet_t-5*explode,"DimGray");
+    layer("base",sheet_t,-plate_t-(ring_count+1)*sheet_t-5*explode,[0.88,0.94,0.95,0.35]);
     for(i=[1:ring_count])
         layer("ring",sheet_t,-plate_t-i*(sheet_t+explode),[0.35,0.61,0.53,0.7]);
     layer("top",plate_t,-plate_t,[0.8,0.93,0.95,0.65]);
-    layer("guard",sheet_t,guard_gap+explode,[0.8,0.93,0.95,0.65]);
+    layer("guard",sheet_t,guard_gap+explode,[0.13,0.14,0.14]);
 } else {
     assert(part=="top" || part=="ring" || part=="base" || part=="guard" || part=="coupon");
     profile(part);

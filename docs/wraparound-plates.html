@@ -34,23 +34,23 @@ figcaption{padding:10px 18px;background:#f4f2eb;border-top:1px solid var(--line)
 <nav aria-label="Plate designs" class="tabs"><button data-id="A" aria-pressed="true">Facet</button><button data-id="B" aria-pressed="false">Front return</button><button data-id="C" aria-pressed="false">Floating deck</button><button data-id="D" aria-pressed="false">Stacked acrylic</button></nav>
 <section class="heading"><div><h1 id="name"></h1><p id="description"></p></div><div class="paints" aria-label="Powder color"><span id="finish"></span><button class="paint" style="--paint:#974737" data-rgb="151,71,55" title="Oxblood" aria-label="Oxblood" aria-pressed="true"></button><button class="paint" style="--paint:#445362" data-rgb="68,83,98" title="Blue slate" aria-label="Blue slate" aria-pressed="false"></button><button class="paint" style="--paint:#d0b68a" data-rgb="208,182,138" title="Sand" aria-label="Sand" aria-pressed="false"></button></div></section>
 <figure class="studio" id="studio"><div class="stage">
-<div class="stage-top"><div class="seg" aria-label="Model presentation"><button id="built" aria-pressed="true">Assembled</button><button id="formed" aria-pressed="false">Plate</button><button id="flat" aria-pressed="false">Fold map</button></div><span class="tag" id="drawing"></span></div>
+<div class="stage-top"><div class="seg" aria-label="Model presentation"><button id="built" aria-pressed="true">Assembled</button><button id="formed" aria-pressed="false">Plate</button><button id="flat" aria-pressed="false">Fold map</button><button id="fit" aria-pressed="false" hidden>PCB fit</button></div><span class="tag" id="drawing"></span></div>
 <svg id="view" viewBox="0 0 900 360" role="img" aria-labelledby="modelTitle"></svg>
 <div class="controls"><label class="formed-only">Angle <select id="camera"><option>Front</option><option>Rear</option><option>Underside</option><option>Top</option><option hidden>Orbit</option></select></label><label class="formed-only"><input type="checkbox" id="board" checked> PCB</label><span id="hint"></span></div>
 </div><figcaption><span id="size"></span><span id="parts"></span></figcaption></figure>
 <section class="design"><div><h2 id="detailTitle"></h2><p id="detail"></p></div><div><h2>Shop check</h2><p id="shop"></p></div></section>
 <section id="acrylicNotes" hidden>
-<h2>SendCutSend order</h2><p>Upload each DXF separately in millimeters. The top, ring and base each measure 472 × 169 mm. Select cast acrylic and standard laser cutting. The holes and outside edges share one cutting layer.</p>
+<h2>SendCutSend order</h2><p>Upload each DXF separately in millimeters. The top, ring and base each measure 454 × 168 mm. Select cast acrylic and standard laser cutting. The holes and outside edges share one cutting layer.</p>
 <table><thead><tr><th>Upload</th><th>Stock</th><th>Qty</th></tr></thead><tbody>
 <tr><td><a download href="../plate/acrylic/sendcutsend/top.dxf">Switch plate</a></td><td>.063″ clear</td><td>1</td></tr>
 <tr><td><a download href="../plate/acrylic/sendcutsend/ring.dxf">Spacer ring</a></td><td>.118″ green 2092</td><td>4</td></tr>
-<tr><td><a download href="../plate/acrylic/sendcutsend/base.dxf">Solid base</a></td><td>.118″ dark gray 7074</td><td>1</td></tr>
-<tr><td><a download href="../plate/acrylic/sendcutsend/guard.dxf">Button guard</a></td><td>.118″ clear</td><td>1</td></tr>
+<tr><td><a download href="../plate/acrylic/sendcutsend/base.dxf">Solid base</a></td><td>.118″ clear 0000</td><td>1</td></tr>
+<tr><td><a download href="../plate/acrylic/sendcutsend/guard.dxf">Pico cover</a></td><td>.118″ opaque black 2025</td><td>1</td></tr>
 <tr><td><a download href="../plate/acrylic/sendcutsend/coupon.dxf">Switch-fit coupon</a></td><td>.063″ clear</td><td>1 for fit test</td></tr></tbody></table>
 <p><a href="https://app.sendcutsend.com/">Open SendCutSend</a> · <a href="https://sendcutsend.com/materials/acrylic/">Material and stock colors</a> · <a href="../plate/acrylic/README.md">Assembly and hardware</a></p>
-<h2>Intentional reset</h2><p>The small clear guard sits 10 mm above the plate. Label the left tool hole BOOTSEL and the right one RESET. Press with a blunt 2 mm insulated tool. The left hole aligns with the Pico button. The right hole reaches a separate capless MX switch wired between Pico RUN (pin 30) and GND. The keyboard matrix has no reset chord. For bootloader entry, hold BOOTSEL while connecting USB, or hold it while pressing and releasing the wired RESET.</p>
+<h2>Intentional reset</h2><p>The opaque cover sits on two 10 mm spacers. Its narrow center extends over the full Pico and leaves the rear cable entrance open. Label the left tool hole BOOTSEL and the right one RESET. Press with a blunt 2 mm insulated tool. The left hole aligns with the Pico button. The right hole reaches a separate capless MX switch wired between Pico RUN (pin 30) and GND. The keyboard matrix has no reset chord. For bootloader entry, hold BOOTSEL while connecting USB, or hold it while pressing and releasing the wired RESET.</p>
 <p>Verify the guard against the installed Pico, cable overmold and switch stem before assembly. The button must return freely under the guard. Hardware, wires and feet are separate from the laser-cut parts. <a href="https://www.raspberrypi.com/news/how-to-add-a-reset-button-to-your-raspberry-pi-pico/">Raspberry Pi reset wiring</a></p>
-<h2>Typing height</h2><p>The body is 16.6 mm before feet and caps. Trial the lowest feet that clear the fasteners and use the full-scale thumb reach guide to check both hands. <a href="keymap.html#fit">Open the keymap and guide</a></p></section>
+<h2>Typing height</h2><p>The body is 16.6 mm before feet and caps. Use four low-profile rubber feet near the corners, high enough to clear the screw heads, and use the full-scale thumb reach guide to check both hands. <a href="keymap.html#fit">Open the keymap and guide</a></p></section>
 <details id="metalNotes"><summary>Shared dimensions and fabrication notes</summary>
 <p>All three designs use the 68 switch centers in the earlier KLE layout, matched to the KiCad board. The board measures 433.97 × 124.69 mm. These three earlier metal studies use the previous layout. The 12 unused PCB sockets stay covered. The existing printed case fits the v1 rectangular plate and would be replaced by the chosen shell.</p>
 <p>Start with 1.50 mm (0.059″) mild steel. Cut, deburr and form before powder coating. The shop’s bend table gives a 1.60 mm effective inside radius and 7.87 mm minimum formed flange for 90° bends at this gauge. Each fold map is a concept drawing. The fabricator must confirm reliefs, punch access, bend order and developed lengths.</p>
@@ -69,10 +69,10 @@ const models = {
   C:{name:'Floating deck',sub:'A thin switch deck overhangs a recessed, removable metal base.',parts:'Flat deck + formed pan · removable base',detailTitle:'Separate the deck from the base',detail:'An exposed metal rim frames the keys. The darker lower pan sits back under that rim and encloses the bottom. Four screws outside the PCB connect the deck to spacers in the pan. The rear walls stop on each side of the cable.',shop:'Set the spacers from the measured stack height. Verify fastener edge distance, support locations, the cable opening and the air gap below the hot-swap sockets. The pan uses straight, independently relieved walls.',h:20,
     outline:[[-207,-82],[207,-82],[236,-45],[236,-13],[202,58],[107,82],[-107,82],[-202,58],[-236,-13],[-236,-45]]}
 };
-models.D={name:'Stacked acrylic',sub:'A clear switch plate, green perimeter rings and a solid dark-gray floor.',parts:'Four ring layers · separate service guard',h:16.6,outline:models.C.outline.map(([x,y])=>[x,y===-82?-87:y]),detailTitle:'Four thumb keys',detail:'The 67-key top exposes two adjacent keys per thumb. Space and Fn are one pitch apart. Eight screws join the deck and floor outside the PCB. The four rings leave a rear channel for the USB cable.',shop:'Choose flat laser cutting for every part. The 1.6 mm clear plate provides the switch clip land. Test a Glorious Panda on the coupon and check the assembled clearance below the hot-swap sockets before ordering the full plate.'};
+models.D={name:'Squared acrylic',sub:'Straight sides, 6 mm corner radii and a clear floor framed in green.',parts:'Four ring layers · separate service guard',h:16.6,outline:acrylicProfiles.base[0],detailTitle:'Inside the frame',detail:'The rings follow the angled shoulders of the PCB inside a rectangular case. The closest board edge is 2.4 mm from the acrylic in CAD. Turn the case over to see the hot-swap sockets through the clear base.',shop:'Choose flat laser cutting for every part. The 1.6 mm clear plate provides the switch clip land. Test a Glorious Panda on the coupon and check the assembled clearance below the hot-swap sockets before ordering the full plate.'};
 const panOutline=[[-201,-75],[201,-75],[226,-42],[226,-16],[195,51],[101,75],[-101,75],[-195,51],[-226,-16],[-226,-42]];
 const mounts=[[-170,-68],[170,-68],[-170,51],[170,51]];
-const state={id:'D',mode:'map',rgb:[151,71,55],yaw:-.24,pitch:.82};
+const state={id:'D',mode:'built',rgb:[151,71,55],yaw:-.24,pitch:.82};
 const gauge=1.5,radius=3.1;
 // Centers in KiCad millimeters, translated to the PCB bounding-box center.
 const keys=[
@@ -232,6 +232,14 @@ function foldMap(){
   const label=(y,name)=>'<text x="450" y="'+y+'" text-anchor="middle" font-size="13" font-family="monospace" fill="#514c42">'+name+'</text>';
   return blank(450,77,.82,false,[])+label(160,'Flat switch deck')+blank(450,255,.85,true,edges)+label(354,'Lower pan · flanges up');
 }
+// The back render is mirrored relative to the KiCad top view. Crop its background
+// to the board bounding box, then project that rectangle onto the PCB underside.
+function pcbBackFace(){
+  const a=project([216.9854,-62.3429,-6.6]), b=project([-216.9854,-62.3429,-6.6]), c=project([216.9854,62.3429,-6.6]);
+  const matrix=[b[0]-a[0],b[1]-a[1],c[0]-a[0],c[1]-a[1],...a].join(' ');
+  const outline=path2(lift(pcbOutline,-6.6).map(project));
+  return '<defs><clipPath id="backClip"><path d="'+outline+'"/></clipPath></defs><g clip-path="url(#backClip)"><g transform="matrix('+matrix+')"><svg width="1" height="1" viewBox="131 256 1919 552" preserveAspectRatio="none"><image href="../assets/pcb_back.png" width="2202" height="1036"/></svg></g></g>';
+}
 function acrylicModel(){
   const exploded=state.mode==='map', up=state.pitch>=0;
   const sections=Object.fromEntries(Object.entries(acrylicProfiles).map(([name,paths])=>
@@ -241,9 +249,16 @@ function acrylicModel(){
     return sheet(outline,holes,z,top,side,t);
   }
   const t=2.9972,plate=1.6002,gap=exploded?18:0;
-  const parts=[part('base',-plate-4*t-4*gap,'#59615f','#414943',t)];
+  if(state.mode==='fit'){
+    const paths=sections.ring.map(loop=>path2(loop));
+    return '<g transform="translate(450 186) scale(1.82)">'+svgPath(paths.join(''),'#9db9a6','#486d5a')+
+      svgPath(path2(pcbOutline),'#334842','#253932')+
+      svgPath(path2(rect(-10.49,-59.97,10.51,-8.97)),'#698776','#b9cbbb')+
+      '<path d="'+path2(sections.guard[0])+'" fill="none" stroke="#8d4a32" stroke-dasharray="3 2"/></g>';
+  }
+  const parts=[part('base',-plate-4*t-4*gap,'rgba(211,232,231,.18)','rgba(145,173,168,.22)',t)];
   for(let n=3;n>=0;n--){
-    if(n===1&&$('board').checked)parts.push(electronics());
+    if(n===1&&$('board').checked)parts.push(electronics()+(up?'':pcbBackFace()));
     parts.push(part('ring',-plate-n*t+(1-n)*gap,'#9cbeb0','#558b7a',t));
   }
   const z=exploded?47:0;
@@ -259,7 +274,7 @@ function acrylicModel(){
     parts.push(sheet(rect(26,-75,30,-71),[],z+6.5,'#9b5648','#754336',4.7));
   }
   const guardZ=exploded?85:10+t;
-  parts.push(part('guard',guardZ,'rgba(211,232,229,.66)','#879c96',t));
+  parts.push(part('guard',guardZ,'#323432','#20221f',t));
   if(!up)parts.reverse();
   return parts.join('');
 }
@@ -271,27 +286,28 @@ function render(){
   const p=points.map(project);
   const span=i=>Math.max(...p.map(v=>v[i]))-Math.min(...p.map(v=>v[i]));
   scale=Math.min(855/span(0),298/span(1));
-  svg.innerHTML='<title id="modelTitle">'+m.name+' — '+(map?(acrylic?'exploded stack':'fold map'):$('camera').value+' '+state.mode+' view')+'</title><defs><linearGradient id="enamel" x2="0.6" y2="1"><stop stop-color="'+color(1.20)+'"/><stop offset=".55" stop-color="'+color(1.07)+'"/><stop offset="1" stop-color="'+color(.95)+'"/></linearGradient><filter id="footprint" x="-20%" y="-30%" width="150%" height="170%"><feGaussianBlur stdDeviation="1.3"/></filter><filter id="softShadow" x="-30%" y="-60%" width="160%" height="230%"><feGaussianBlur stdDeviation="5"/></filter></defs>'+(acrylic?acrylicModel():map?foldMap():drawModel());
+  svg.innerHTML='<title id="modelTitle">'+m.name+' — '+(state.mode==='fit'?'PCB fit':map?(acrylic?'exploded stack':'fold map'):$('camera').value+' '+state.mode+' view')+'</title><defs><linearGradient id="enamel" x2="0.6" y2="1"><stop stop-color="'+color(1.20)+'"/><stop offset=".55" stop-color="'+color(1.07)+'"/><stop offset="1" stop-color="'+color(.95)+'"/></linearGradient><filter id="footprint" x="-20%" y="-30%" width="150%" height="170%"><feGaussianBlur stdDeviation="1.3"/></filter><filter id="softShadow" x="-30%" y="-60%" width="160%" height="230%"><feGaussianBlur stdDeviation="5"/></filter></defs>'+(acrylic?acrylicModel():map?foldMap():drawModel());
   $('name').textContent=m.name;
   $('description').textContent=m.sub;
   $('size').textContent='Body height / '+m.h+' mm';
-  $('parts').textContent=m.parts;
+  $('parts').textContent=state.mode==='fit'?'Green ring · dark PCB · dashed Pico cover':m.parts;
   $('detail').textContent=m.detail;
   $('detailTitle').textContent=m.detailTitle;
   $('shop').textContent=m.shop;
+  $('fit').hidden=!acrylic;
   $('flat').textContent=acrylic?'Exploded':'Fold map';
   document.querySelector('.paints').style.display=acrylic?'none':'';
   $('acrylicNotes').hidden=!acrylic;
   $('metalNotes').hidden=acrylic;
-  $('drawing').textContent=acrylic?'67 typing keys + guarded reset':map?'Flat layout / schematic':'68 × 1U / MX';
-  $('hint').textContent=acrylic?'Drag to orbit':map?'Dashed lines indicate bends':'Drag to orbit';
+  $('drawing').textContent=state.mode==='fit'?'454 × 168 mm':acrylic?'67 typing keys + guarded reset':map?'Flat layout / schematic':'68 × 1U / MX';
+  $('hint').textContent=state.mode==='fit'?'2.4 mm minimum board-edge clearance':acrylic?'Drag to orbit':map?'Dashed lines indicate bends':'Drag to orbit';
   $('finish').textContent=document.querySelector('.paint[aria-pressed="true"]').title;
-  $('studio').classList.toggle('is-map',map&&!acrylic);
+  $('studio').classList.toggle('is-map',(map&&!acrylic)||state.mode==='fit');
   for(const btn of document.querySelectorAll('[data-id]'))btn.setAttribute('aria-pressed',String(btn.dataset.id===state.id));
-  for(const [id,mode] of [['built','built'],['formed','plate'],['flat','map']])$(id).setAttribute('aria-pressed',String(mode===state.mode));
+  for(const [id,mode] of [['built','built'],['formed','plate'],['flat','map'],['fit','fit']])$(id).setAttribute('aria-pressed',String(mode===state.mode));
 }
 const views={Front:[-.24,.82],Rear:[Math.PI-.34,.43],Underside:[.34,-.64],Top:[0,Math.PI/2]};
-for(const btn of document.querySelectorAll('[data-id]'))btn.onclick=()=>{state.id=btn.dataset.id;state.mode=state.id==='D'?'map':'built';render()};
+for(const btn of document.querySelectorAll('[data-id]'))btn.onclick=()=>{state.id=btn.dataset.id;state.mode='built';render()};
 for(const btn of document.querySelectorAll('[data-rgb]'))btn.onclick=()=>{
   state.rgb=btn.dataset.rgb.split(',').map(Number);
   for(const b of document.querySelectorAll('[data-rgb]'))b.setAttribute('aria-pressed',String(b===btn));
@@ -299,12 +315,13 @@ for(const btn of document.querySelectorAll('[data-rgb]'))btn.onclick=()=>{
 };
 $('camera').onchange=()=>{[state.yaw,state.pitch]=views[$('camera').value];render()};
 $('board').onchange=render;
+$('fit').onclick=()=>{state.mode='fit';render()};
 $('built').onclick=()=>{state.mode='built';render()};
 $('formed').onclick=()=>{state.mode='plate';render()};
 $('flat').onclick=()=>{state.mode='map';render()};
 let drag=null;
 svg.onpointerdown=e=>{
-  if((state.mode==='map'&&state.id!=='D')||e.button!==0)return;
+  if(state.mode==='fit'||(state.mode==='map'&&state.id!=='D')||e.button!==0)return;
   e.preventDefault();
   drag=[e.clientX,e.clientY,state.yaw,state.pitch];
   svg.setPointerCapture(e.pointerId);
@@ -319,6 +336,14 @@ svg.onpointermove=e=>{
 };
 window.addEventListener('pointerup',()=>{drag=null});
 window.addEventListener('pointercancel',()=>{drag=null});
-render();
+function openReviewView(){
+  state.id='D';
+  state.mode=location.hash==='#pcb-fit'?'fit':'built';
+  $('camera').value=location.hash==='#underside'?'Underside':'Front';
+  [state.yaw,state.pitch]=views[$('camera').value];
+  render();
+}
+window.addEventListener('hashchange',openReviewView);
+openReviewView();
 </script>
 </body></html>
