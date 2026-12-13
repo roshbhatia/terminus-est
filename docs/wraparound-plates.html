@@ -46,13 +46,13 @@ figcaption{padding:10px 18px;background:#f4f2eb;border-top:1px solid var(--line)
 <tr><td><a download href="../plate/acrylic/sendcutsend/ring.dxf">Spacer ring</a></td><td>.118″ light gray 2124 × 3, green 2092 × 1</td><td>4</td></tr>
 <tr><td><a download href="../plate/acrylic/sendcutsend/base.dxf">Solid base</a></td><td>.118″ clear 0000</td><td>1</td></tr>
 <tr><td><a download href="../plate/acrylic/sendcutsend/face.dxf">Full face</a></td><td id="faceStock">.118″ clear for beige film</td><td>1</td></tr>
-<tr><td><a download href="../plate/acrylic/sendcutsend/coupon.dxf">Switch-fit coupon</a></td><td>.063″ clear</td><td>1 for fit test</td></tr></tbody></table>
+<tr><td><a download href="../plate/acrylic/sendcutsend/coupon.dxf">Switch-fit coupon</a></td><td>.063″ clear</td><td>Optional</td></tr></tbody></table>
 <p><a href="https://app.sendcutsend.com/">Open SendCutSend</a> · <a href="https://sendcutsend.com/materials/acrylic/">Material and stock colors</a> · <a href="../plate/acrylic/README.md">Assembly and hardware</a></p>
 <h2>9009 case finishes</h2><p id="finishNote"></p><p>Compare a swatch to a modifier from your own set in daylight. All switches take 1U caps. Check your kit for 1U modifiers, Enter, Backspace and both Spaces. <a href="https://sendcutsend.com/materials/acrylic/">Acrylic stock</a> · <a href="https://www.orafol.com/en/americas/products/oracal-651-the-industry-leading-craft-vinyl">ORACAL 082 beige</a> · <a href="https://www.orchardacrylic.com/Almond-Acrylic/">3 mm opaque almond</a></p>
 <p>Photos <a href="https://www.qoda.studio/products/gmk-9009">GMK 9009 on an HHKB</a> · <a href="https://modedesigns.com/pages/sonnet">Mode Sonnet in Golden Beige</a> · <a href="https://cannonkeys.com/products/stackedtkl-keyboard-kit">CannonKeys stacked acrylic case</a></p>
 <h2>Recessed service buttons</h2><p>The face spans the Pico. The small left hole accesses BOOTSEL. The right hole reaches a low-profile tactile switch wired to RUN and GND on a small board inside the rear pocket. Use a blunt 2 mm insulated probe. Verify the cable fit, free button travel and header height on the assembled board.</p>
 <h2>Support at empty switches</h2><p>SW39 and SW40 sit between the two hands. Their 4 mm unplated holes can guide optional 3 mm insulating pins from the floor to the switch plate if the center flexes. The rings set the height. See PCB fit for both locations.</p>
-<h2>Typing height</h2><p>The body is 19.6 mm before feet and caps. Use four clear flat-topped 3M SJ5312 rubber feet, 13 mm in from each edge. Check that the fasteners clear the desk, then press each corner and type with the cable plugged in to check for rocking or sliding. <a href="keymap.html#fit">Open the keymap and guide</a></p></section>
+<h2>Typing height</h2><p>The body is 19.6 mm before feet and caps. Use four adhesive rubber feet, about 8 mm across and 4 mm tall, 13 mm in from each edge. Check that the fasteners clear the desk, then press each corner and type with the cable plugged in to check for rocking or sliding. <a href="keymap.html#fit">Open the keymap and guide</a></p></section>
 <details id="metalNotes"><summary>Shared dimensions and fabrication notes</summary>
 <p>All three designs use the 68 switch centers in the earlier KLE layout, matched to the KiCad board. The board measures 433.97 × 124.69 mm. These three earlier metal studies use the previous layout. The 12 unused PCB sockets stay covered. The existing printed case fits the v1 rectangular plate and would be replaced by the chosen shell.</p>
 <p>Start with 1.50 mm (0.059″) mild steel. Cut, deburr and form before powder coating. The shop’s bend table gives a 1.60 mm effective inside radius and 7.87 mm minimum formed flange for 90° bends at this gauge. Each fold map is a concept drawing. The fabricator must confirm reliefs, punch access, bend order and developed lengths.</p>
@@ -265,7 +265,7 @@ function acrylicModel(){
   }
   const parts=[];
   for(const x of [-214,214])for(const y of [-74,68])
-    parts.push(sheet(circle(x,y,6.35),[],-plate-5*t-4*gap,'rgba(185,196,184,.45)','#a2afa2',3.5));
+    parts.push(sheet(circle(x,y,4),[],-plate-5*t-4*gap,'#555851','#3d403a',4));
   parts.push(part('base',-plate-4*t-4*gap,'rgba(211,232,231,.18)','rgba(145,173,168,.22)',t));
   if($('board').checked){
     const floor=-plate-4*t-4*gap;

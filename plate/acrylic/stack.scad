@@ -67,10 +67,10 @@ module layer(name, t, z, tint) {
     color(tint) translate([0,0,z]) linear_extrude(t) profile(name);
 }
 if (part=="assembly") {
-    // Purchased SJ5312 feet, 13 mm from both edges. They are absent from the cut files.
+    // Purchased four-pack feet, 13 mm from both edges. They are absent from the cut files.
     for (x=[-214,214], y=[-74,68])
-        color([0.8,0.86,0.8,0.45]) translate([x,-y,-plate_t-5*sheet_t-3.5-5*explode])
-            cylinder(d=12.7,h=3.5);
+        color([0.2,0.21,0.2]) translate([x,-y,-plate_t-5*sheet_t-4-5*explode])
+            cylinder(d=8,h=4);
     layer("base",sheet_t,-plate_t-(ring_count+1)*sheet_t-5*explode,[0.88,0.94,0.95,0.35]);
     for(i=[1:ring_count])
         layer("ring",sheet_t,-plate_t-i*(sheet_t+explode),i==ring_count?[0.35,0.61,0.53,0.7]:[0.72,0.72,0.68]);
