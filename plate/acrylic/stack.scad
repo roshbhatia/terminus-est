@@ -14,7 +14,6 @@ inner = [[-201,-65],[201,-65],[219.5,-40.3],[219.5,-16],[189.5,45.5],[99,65],
 mounts = [[-170,-74],[-48,-74],[48,-74],[170,-74],
           [-155,62.5],[-54,74],[54,74],[155,62.5]];
 bootsel = [-3.487957,-47.967926]; // Pico footprint + (-3.5, -13.5)
-reset = [28,-73];
 module rounded_box(x,y,w,h,r) {
     translate([x+r,y+r]) offset(r=r) square([w-2*r,h-2*r]);
 }
@@ -46,18 +45,16 @@ module profile(which) {
             if (which=="ring") {
                 polygon(inner);
                 translate([-14,-90]) square([28,28]); // rear USB channel
-                translate([18,-81.5]) square([20,19]); // reset body and wire path
             }
             if (which=="top") {
                 for (k=layout_positions()) key_square(k,14);
                 translate([-14,-90]) square([28,84]); // module clearance below the face
-                holes([reset],3.2);
             }
             if (which=="face") {
                 key_well(false);
                 key_well(true);
                 translate([-10,-90]) square([20,33]); // rear relief for the plug overmold
-                holes([bootsel,reset],3.2);
+                holes([bootsel],3.2);
             }
         }
     }
@@ -67,7 +64,7 @@ module layer(name, t, z, tint) {
     color(tint) translate([0,0,z]) linear_extrude(t) profile(name);
 }
 if (part=="assembly") {
-    // Purchased four-pack feet, 13 mm from both edges. They are absent from the cut files.
+    // Reference rubber feet, 13 mm from both edges. They are absent from the cut files.
     for (x=[-214,214], y=[-74,68])
         color([0.2,0.21,0.2]) translate([x,-y,-plate_t-5*sheet_t-4-5*explode])
             cylinder(d=8,h=4);

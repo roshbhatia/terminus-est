@@ -50,7 +50,7 @@ figcaption{padding:10px 18px;background:#f4f2eb;border-top:1px solid var(--line)
 <p><a href="https://app.sendcutsend.com/">Open SendCutSend</a> · <a href="https://sendcutsend.com/materials/acrylic/">Material and stock colors</a> · <a href="../plate/acrylic/README.md">Assembly and hardware</a></p>
 <h2>9009 case finishes</h2><p id="finishNote"></p><p>Compare a swatch to a modifier from your own set in daylight. All switches take 1U caps. Check your kit for 1U modifiers, Enter, Backspace and both Spaces. <a href="https://sendcutsend.com/materials/acrylic/">Acrylic stock</a> · <a href="https://www.orafol.com/en/americas/products/oracal-651-the-industry-leading-craft-vinyl">ORACAL 082 beige</a> · <a href="https://www.orchardacrylic.com/Almond-Acrylic/">3 mm opaque almond</a></p>
 <p>Photos <a href="https://www.qoda.studio/products/gmk-9009">GMK 9009 on an HHKB</a> · <a href="https://modedesigns.com/pages/sonnet">Mode Sonnet in Golden Beige</a> · <a href="https://cannonkeys.com/products/stackedtkl-keyboard-kit">CannonKeys stacked acrylic case</a></p>
-<h2>Recessed service buttons</h2><p>The face spans the Pico. The small left hole accesses BOOTSEL. The right hole reaches a low-profile tactile switch wired to RUN and GND on a small board inside the rear pocket. Use a blunt 2 mm insulated probe. Verify the cable fit, free button travel and header height on the assembled board.</p>
+<h2>Onboard button access</h2><p>A single 3.2 mm hole lines up with the Pico’s BOOTSEL button. Use a blunt 2 mm insulated probe and hold the button while connecting USB to enter the bootloader.</p>
 <h2>Support at empty switches</h2><p>SW39 and SW40 sit between the two hands. Their 4 mm unplated holes can guide optional 3 mm insulating pins from the floor to the switch plate if the center flexes. The rings set the height. See PCB fit for both locations.</p>
 <h2>Typing height</h2><p>The body is 19.6 mm before feet and caps. Use four adhesive rubber feet, about 8 mm across and 4 mm tall, 13 mm in from each edge. Check that the fasteners clear the desk, then press each corner and type with the cable plugged in to check for rocking or sliding. <a href="keymap.html#fit">Open the keymap and guide</a></p></section>
 <details id="metalNotes"><summary>Shared dimensions and fabrication notes</summary>
@@ -71,7 +71,7 @@ const models = {
   C:{name:'Floating deck',sub:'A thin switch deck overhangs a recessed, removable metal base.',parts:'Flat deck + formed pan · removable base',detailTitle:'Separate the deck from the base',detail:'An exposed metal rim frames the keys. The darker lower pan sits back under that rim and encloses the bottom. Four screws outside the PCB connect the deck to spacers in the pan. The rear walls stop on each side of the cable.',shop:'Set the spacers from the measured stack height. Verify fastener edge distance, support locations, the cable opening and the air gap below the hot-swap sockets. The pan uses straight, independently relieved walls.',h:20,
     outline:[[-207,-82],[207,-82],[236,-45],[236,-13],[202,58],[107,82],[-107,82],[-202,58],[-236,-13],[-236,-45]]}
 };
-models.D={name:'Squared acrylic',sub:'A continuous face over the Pico, a green accent ring and a clear floor.',parts:'64 keys · flat face · recessed reset',h:19.6,outline:acrylicProfiles.base[0],detailTitle:'Inside the frame',detail:'The rings follow the angled shoulders of the PCB inside a rectangular case. The closest board edge is 2.4 mm from the acrylic in CAD. Turn the case over to see the hot-swap sockets through the clear base.',shop:'Choose flat laser cutting for every part. The 1.6 mm clear plate provides the switch clip land. Test a Glorious Panda on the coupon and check the assembled clearance below the hot-swap sockets before ordering the full plate.'};
+models.D={name:'Squared acrylic',sub:'A continuous face over the Pico, a green accent ring and a clear floor.',parts:'64 keys · flat face · recessed BOOTSEL',h:19.6,outline:acrylicProfiles.base[0],detailTitle:'Inside the frame',detail:'The rings follow the angled shoulders of the PCB inside a rectangular case. The closest board edge is 2.4 mm from the acrylic in CAD. Turn the case over to see the hot-swap sockets through the clear base.',shop:'Choose flat laser cutting for every part. The 1.6 mm clear plate provides the switch clip land. Order one face, one switch plate, four rings and one base.'};
 const panOutline=[[-201,-75],[201,-75],[226,-42],[226,-16],[195,51],[101,75],[-101,75],[-195,51],[-226,-16],[-226,-42]];
 const mounts=[[-170,-68],[170,-68],[-170,51],[170,51]];
 const state={id:'D',mode:'built',rgb:[151,71,55],yaw:-.24,pitch:.82};
@@ -267,12 +267,6 @@ function acrylicModel(){
   for(const x of [-214,214])for(const y of [-74,68])
     parts.push(sheet(circle(x,y,4),[],-plate-5*t-4*gap,'#555851','#3d403a',4));
   parts.push(part('base',-plate-4*t-4*gap,'rgba(211,232,231,.18)','rgba(145,173,168,.22)',t));
-  if($('board').checked){
-    const floor=-plate-4*t-4*gap;
-    parts.push(sheet(rect(22,-79,34,-67),[],floor+2.6,'#49685b','#324e43',1.6));
-    parts.push(sheet(rect(25,-76,31,-70),[],floor+6.1,'#b3b5ab','#6c706a',3.5));
-    parts.push(sheet(circle(28,-73,1.7),[],floor+8.6,'#4a4b43','#353631',2.5));
-  }
   for(let n=3;n>=0;n--){
     if(n===1&&$('board').checked)parts.push(electronics()+(up?'':pcbBackFace()));
     parts.push(part('ring',-plate-n*t+(1-n)*gap,n===3?'#9cbeb0':'#c0beb4',n===3?'#558b7a':'#9b9b92',t));
@@ -314,7 +308,7 @@ function render(){
   document.querySelector('.paints').style.display=acrylic?'none':'';
   $('acrylicNotes').hidden=!acrylic;
   $('metalNotes').hidden=acrylic;
-  $('drawing').textContent=state.mode==='fit'?'454 × 168 mm':acrylic?'64 typing keys · 2 service holes':map?'Flat layout / schematic':'68 × 1U / MX';
+  $('drawing').textContent=state.mode==='fit'?'454 × 168 mm':acrylic?'64 typing keys · 1 BOOTSEL hole':map?'Flat layout / schematic':'68 × 1U / MX';
   $('hint').textContent=state.mode==='fit'?'2.4 mm minimum board-edge clearance':acrylic?'Drag to orbit':map?'Dashed lines indicate bends':'Drag to orbit';
   $('finish').textContent=document.querySelector('.paint[aria-pressed="true"]').title;
   $('studio').classList.toggle('is-map',(map&&!acrylic)||state.mode==='fit');
