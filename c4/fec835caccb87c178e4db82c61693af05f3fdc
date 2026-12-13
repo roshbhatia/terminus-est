@@ -1,0 +1,36 @@
+plate/v2/plate.scad
+  s_38e8a1b14df122::t_408502869d7daf 22-23,26,29,32,35,38,41
+  s_38e8a1b14df122::t_50cf455e22e8a1 42
+docs/keymap.html
+  s_38e8a1b14df122::t_1cccfb892ec239 7-8,11,93,104,113
+  s_38e8a1b14df122::t_6f89ccbbfe9116 5-6,10,12-16,94-99,102-103,105-112,122-130
+  s_38e8a1b14df122::t_69a0b95c8f62eb 1-4,9,17-92,100-101,114-121,131-132
+Taskfile.yml
+  s_38e8a1b14df122::t_31fc21adcd5c1a 71-72
+layout/keyboard-layout.json
+  s_38e8a1b14df122::t_408502869d7daf 33-34,42,51,55,73,82,86,116,120,137,140,144,147
+firmware/hardware.py
+  s_38e8a1b14df122::t_31fc21adcd5c1a 15
+plate/v2/kle-to-openscad.py
+  s_38e8a1b14df122::t_408502869d7daf 21-22
+firmware/keymap.py
+  s_38e8a1b14df122::t_31fc21adcd5c1a 4-286
+firmware/main.py
+  s_38e8a1b14df122::t_31fc21adcd5c1a 3,7,14,21
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "c4fec835caccb87c178e4db82c61693af05f3fdc",
+  "prompts": {},
+  "sessions": {
+    "s_38e8a1b14df122": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a26200-eddb-7893-ad71-956654114c68",
+        "model": "gpt-6.2-astra"
+      },
+      "human_author": "Roshan Bhatia <rshnbhatia@gmail.com>"
+    }
+  }
+}
