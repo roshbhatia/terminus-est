@@ -7,7 +7,7 @@ def build_keymap():
         # R0
         [
             KC.NO,  # C0
-            KC.GRV,  # C1, SW1
+            KC.ESC,  # C1, SW1
             KC.N1,  # C2, SW2
             KC.N2,  # C3, SW3
             KC.N3,  # C4, SW4
@@ -29,8 +29,8 @@ def build_keymap():
         ],
         # R1
         [
-            KC.TAB,  # C0, SW15
-            KC.LALT,  # C1, SW16
+            KC.NO,  # C0, SW15
+            KC.TAB,  # C1, SW16
             KC.Q,  # C2, SW17
             KC.W,  # C3, SW18
             KC.E,  # C4, SW19
@@ -38,8 +38,8 @@ def build_keymap():
             KC.T,  # C6, SW21
             KC.NO,  # C7
             KC.NO,  # C8
-            KC.LALT,  # C9, SW22
-            KC.BSPC,  # C12, SW23
+            KC.NO,  # C9, SW22
+            KC.NO,  # C12, SW23
             KC.NO,  # C13
             KC.Y,  # C14, SW24
             KC.U,  # C15, SW25
@@ -48,12 +48,12 @@ def build_keymap():
             KC.P,  # C18, SW28
             KC.LBRC,  # C19, SW29
             KC.RBRC,  # C20, SW30
-            KC.BSPC,  # C21, SW31
+            KC.BSLS,  # C21, SW31
         ],
         # R2
         [
-            KC.LCTL,  # C0, SW32
-            KC.ESC,  # C1, SW33
+            KC.NO,  # C0, SW32
+            KC.CAPS,  # C1, SW33
             KC.A,  # C2, SW34
             KC.S,  # C3, SW35
             KC.D,  # C4, SW36
@@ -61,8 +61,8 @@ def build_keymap():
             KC.G,  # C6, SW38
             KC.NO,  # C7
             KC.NO,  # C8
-            KC.LGUI,  # C9, SW39
-            KC.LGUI,  # C12, SW40
+            KC.NO,  # C9, SW39
+            KC.NO,  # C12, SW40
             KC.NO,  # C13
             KC.H,  # C14, SW41
             KC.J,  # C15, SW42
@@ -70,13 +70,13 @@ def build_keymap():
             KC.L,  # C17, SW44
             KC.SCLN,  # C18, SW45
             KC.QUOT,  # C19, SW46
-            KC.BSLS,  # C20, SW47
+            KC.ENT,  # C20, SW47
             KC.NO,  # C21
         ],
         # R3
         [
             KC.NO,  # C0
-            KC.LSFT,  # C1, SW48
+            KC.NO,  # C1, SW48
             KC.LSFT,  # C2, SW49
             KC.Z,  # C3, SW50
             KC.X,  # C4, SW51
@@ -84,34 +84,34 @@ def build_keymap():
             KC.V,  # C6, SW53
             KC.B,  # C7, SW54
             KC.NO,  # C8
-            KC.ESC,  # C9, SW55
-            KC.ENT,  # C12, SW56
+            KC.NO,  # C9, SW55
+            KC.NO,  # C12, SW56
             KC.NO,  # C13
-            KC.B,  # C14, SW57
+            KC.NO,  # C14, SW57
             KC.N,  # C15, SW58
             KC.M,  # C16, SW59
             KC.COMM,  # C17, SW60
             KC.DOT,  # C18, SW61
             KC.SLSH,  # C19, SW62
-            KC.ENT,  # C20, SW63
+            KC.RSFT,  # C20, SW63
             KC.NO,  # C21
         ],
         # R4
         [
             KC.NO,  # C0
-            KC.NO,  # C1, SW64
-            KC.NO,  # C2, SW65
+            KC.LCTL,  # C1, SW64
+            KC.LALT,  # C2, SW65
             KC.NO,  # C3
             KC.NO,  # C4
-            KC.NO,  # C5, SW66
+            KC.LGUI,  # C5, SW66
             KC.SPC,  # C6, SW67
             KC.MO(1),  # C7, SW68
             KC.NO,  # C8
             KC.NO,  # C9
             KC.NO,  # C12
-            KC.MO(1),  # C13, SW69
-            KC.SPC,  # C14, SW70
-            KC.NO,  # C15, SW71
+            KC.SPC,  # C13, SW69
+            KC.UP,  # C14, SW70
+            KC.RGUI,  # C15, SW71
             KC.NO,  # C16
             KC.NO,  # C17
             KC.NO,  # C18, SW72
@@ -132,9 +132,9 @@ def build_keymap():
             KC.NO,  # C8, SW76
             KC.NO,  # C9, SW77
             KC.NO,  # C12
-            KC.NO,  # C13, SW78
-            KC.NO,  # C14, SW79
-            KC.NO,  # C15, SW80
+            KC.LEFT,  # C13, SW78
+            KC.DOWN,  # C14, SW79
+            KC.RGHT,  # C15, SW80
             KC.NO,  # C16
             KC.NO,  # C17
             KC.NO,  # C18
@@ -147,7 +147,7 @@ def build_keymap():
         # R0
         [
             KC.NO,  # C0
-            KC.MJ_TOGGLE,  # C1, SW1
+            KC.GRV,  # C1, SW1
             KC.F1,  # C2, SW2
             KC.F2,  # C3, SW3
             KC.F3,  # C4, SW4
@@ -164,12 +164,12 @@ def build_keymap():
             KC.F10,  # C17, SW11
             KC.F11,  # C18, SW12
             KC.F12,  # C19, SW13
-            KC.TRNS,  # C20, SW14
+            KC.DEL,  # C20, SW14
             KC.NO,  # C21
         ],
         # R1
         [
-            KC.TRNS,  # C0, SW15
+            KC.NO,  # C0, SW15
             KC.TRNS,  # C1, SW16
             KC.TRNS,  # C2, SW17
             KC.TRNS,  # C3, SW18
@@ -178,8 +178,8 @@ def build_keymap():
             KC.TRNS,  # C6, SW21
             KC.NO,  # C7
             KC.NO,  # C8
-            KC.TRNS,  # C9, SW22
-            KC.TRNS,  # C12, SW23
+            KC.NO,  # C9, SW22
+            KC.NO,  # C12, SW23
             KC.NO,  # C13
             KC.HOME,  # C14, SW24
             KC.PGDN,  # C15, SW25
@@ -192,8 +192,8 @@ def build_keymap():
         ],
         # R2
         [
-            KC.TRNS,  # C0, SW32
-            KC.TRNS,  # C1, SW33
+            KC.NO,  # C0, SW32
+            KC.MJ_TOGGLE,  # C1, SW33
             KC.TRNS,  # C2, SW34
             KC.TRNS,  # C3, SW35
             KC.TRNS,  # C4, SW36
@@ -201,8 +201,8 @@ def build_keymap():
             KC.TRNS,  # C6, SW38
             KC.NO,  # C7
             KC.NO,  # C8
-            KC.TRNS,  # C9, SW39
-            KC.TRNS,  # C12, SW40
+            KC.NO,  # C9, SW39
+            KC.NO,  # C12, SW40
             KC.NO,  # C13
             KC.LEFT,  # C14, SW41
             KC.DOWN,  # C15, SW42
@@ -216,7 +216,7 @@ def build_keymap():
         # R3
         [
             KC.NO,  # C0
-            KC.TRNS,  # C1, SW48
+            KC.NO,  # C1, SW48
             KC.TRNS,  # C2, SW49
             KC.MPRV,  # C3, SW50
             KC.MPLY,  # C4, SW51
@@ -224,10 +224,10 @@ def build_keymap():
             KC.VOLD,  # C6, SW53
             KC.VOLU,  # C7, SW54
             KC.NO,  # C8
-            KC.TRNS,  # C9, SW55
-            KC.TRNS,  # C12, SW56
+            KC.NO,  # C9, SW55
+            KC.NO,  # C12, SW56
             KC.NO,  # C13
-            KC.VOLU,  # C14, SW57
+            KC.NO,  # C14, SW57
             KC.TRNS,  # C15, SW58
             KC.MUTE,  # C16, SW59
             KC.TRNS,  # C17, SW60
@@ -239,19 +239,19 @@ def build_keymap():
         # R4
         [
             KC.NO,  # C0
-            KC.NO,  # C1, SW64
-            KC.NO,  # C2, SW65
+            KC.TRNS,  # C1, SW64
+            KC.TRNS,  # C2, SW65
             KC.NO,  # C3
             KC.NO,  # C4
-            KC.NO,  # C5, SW66
-            KC.BSPC,  # C6, SW67
+            KC.TRNS,  # C5, SW66
+            KC.TRNS,  # C6, SW67
             KC.TRNS,  # C7, SW68
             KC.NO,  # C8
             KC.NO,  # C9
             KC.NO,  # C12
-            KC.TRNS,  # C13, SW69
-            KC.BSPC,  # C14, SW70
-            KC.NO,  # C15, SW71
+            KC.BSPC,  # C13, SW69
+            KC.PGUP,  # C14, SW70
+            KC.TRNS,  # C15, SW71
             KC.NO,  # C16
             KC.NO,  # C17
             KC.NO,  # C18, SW72
@@ -272,9 +272,9 @@ def build_keymap():
             KC.NO,  # C8, SW76
             KC.NO,  # C9, SW77
             KC.NO,  # C12
-            KC.NO,  # C13, SW78
-            KC.NO,  # C14, SW79
-            KC.NO,  # C15, SW80
+            KC.HOME,  # C13, SW78
+            KC.PGDN,  # C14, SW79
+            KC.END,  # C15, SW80
             KC.NO,  # C16
             KC.NO,  # C17
             KC.NO,  # C18

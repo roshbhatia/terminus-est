@@ -16,7 +16,7 @@ from shapely.geometry import MultiLineString, Polygon
 from shapely.ops import linemerge
 
 ROOT = Path(__file__).resolve().parent
-PARTS = {"top": 77, "ring": 9, "base": 9, "guard": 5, "coupon": 4}
+PARTS = {"top": 74, "ring": 9, "base": 9, "face": 13, "coupon": 4}
 
 
 def export(part, contour_count, temp_dir):
