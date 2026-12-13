@@ -1,0 +1,35 @@
+plate/acrylic/profiles.js
+  s_38e8a1b14df122::t_bc4dbf196883d6 2
+README.md
+  s_38e8a1b14df122::t_305c397c259b21 21
+docs/wraparound-plates.html
+  s_38e8a1b14df122::t_4db5343de10b04 53,74,311
+plate/acrylic/README.md
+  s_38e8a1b14df122::t_68353f192bf64d 3,11-12,14,21,23,30,32
+plate/acrylic/export.py
+  s_38e8a1b14df122::t_025ef0c1547d63 19
+plate/acrylic/sendcutsend/face.dxf
+  s_38e8a1b14df122::t_10ef4c71097813 552,1704,1718,3588,3604
+plate/acrylic/sendcutsend/ring.dxf
+  s_38e8a1b14df122::t_f750133b48a21d 2038
+plate/acrylic/sendcutsend/top.dxf
+  s_38e8a1b14df122::t_2fef9ef90db9c9 552,1704,1718,5528,5544
+plate/acrylic/stack.scad
+  s_38e8a1b14df122::t_e33ed085b9a560 57,67
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "88746584ee8deb4a93d2ea8a67b8221f6e7a8414",
+  "prompts": {},
+  "sessions": {
+    "s_38e8a1b14df122": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a26200-eddb-7893-ad71-956654114c68",
+        "model": "gpt-6.2-astra"
+      },
+      "human_author": "Roshan Bhatia <rshnbhatia@gmail.com>"
+    }
+  }
+}
