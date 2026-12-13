@@ -1,0 +1,23 @@
+docs/wraparound-plates.html
+  s_38e8a1b14df122::t_49ffa42870376c 39,46,48,51-52,74,249,251,256,264,267,270,273
+plate/acrylic/README.md
+  s_38e8a1b14df122::t_21c5871f5bba53 3,7,12,14,21
+plate/acrylic/stack.scad
+  s_38e8a1b14df122::t_7902d0315ecf02 63-64,71,73-75
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "a86ffe35e19113b324009d1caa767fbd283f19dd",
+  "prompts": {},
+  "sessions": {
+    "s_38e8a1b14df122": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a26200-eddb-7893-ad71-956654114c68",
+        "model": "gpt-6.2-astra"
+      },
+      "human_author": "Roshan Bhatia <rshnbhatia@gmail.com>"
+    }
+  }
+}
