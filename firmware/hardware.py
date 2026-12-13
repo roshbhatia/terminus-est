@@ -12,8 +12,7 @@ COL_PINS = (
     board.GP7,  # C7
     board.GP8,  # C8
     board.GP9,  # C9
-    None,  # C10 (not connected)
-    None,  # C11 (not connected)
+    # PCB columns C10 and C11 have no GPIO connection.
     board.GP16,  # C12
     board.GP17,  # C13
     board.GP18,  # C14

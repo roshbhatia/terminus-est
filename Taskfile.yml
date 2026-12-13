@@ -68,7 +68,8 @@ tasks:
       - |
         echo "Copying firmware files..."
         cp firmware/boot.py {{.CIRCUITPY_MOUNT}}/
-        cp firmware/main.py {{.CIRCUITPY_MOUNT}}/
+        cp firmware/hardware.py firmware/keymap.py "{{.CIRCUITPY_MOUNT}}/"
+        cp firmware/main.py "{{.CIRCUITPY_MOUNT}}/code.py"
         echo "Firmware flashed successfully!"
         echo "Keyboard will restart automatically."
 

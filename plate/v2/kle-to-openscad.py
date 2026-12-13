@@ -18,6 +18,8 @@ def parse_kle_json(layout_data):
     current_y = 0
 
     for row in layout_data:
+        if not isinstance(row, list):  # KLE metadata precedes the physical rows.
+            continue
         current_x = 0
         current_width = 1  # Default key width in units
 
