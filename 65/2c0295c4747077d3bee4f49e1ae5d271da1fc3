@@ -1,0 +1,41 @@
+docs/keymap.html
+  s_38e8a1b14df122::t_e78ce53570720b 9,20,23,31,36,84,86
+Taskfile.yml
+  s_38e8a1b14df122::t_dc6d413a5296d9 61,122-140
+scripts/keymap.py
+  s_38e8a1b14df122::t_e78ce53570720b 1-91,93-96,98-101,103-128,130-151,162-163,171-173
+plate/acrylic/README.md
+  s_38e8a1b14df122::t_dc6d413a5296d9 3,28,36
+scripts/render.py
+  s_38e8a1b14df122::t_dc6d413a5296d9 8-163,165,168-169,171-175
+shell.nix
+  s_38e8a1b14df122::t_dc6d413a5296d9 9-10
+README.md
+  s_38e8a1b14df122::t_cd267271d03f62 60-65
+  s_38e8a1b14df122::t_3b2014ce9ac34d 59,66
+  s_38e8a1b14df122::t_dc6d413a5296d9 25,27,37-40,56-58,67-69
+docs/keymap-data.js
+  s_38e8a1b14df122::t_ec47fe4f2fafb5 1-208
+firmware/keymap.py
+  s_38e8a1b14df122::t_5a315f178561ca 1
+layout/keymap.yaml
+  s_38e8a1b14df122::t_51a01f4bda76a0 1-144
+plate/acrylic/export.py
+  s_38e8a1b14df122::t_5b7a9fda90b88a 59-60
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "652c0295c4747077d3bee4f49e1ae5d271da1fc3",
+  "prompts": {},
+  "sessions": {
+    "s_38e8a1b14df122": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a26200-eddb-7893-ad71-956654114c68",
+        "model": "gpt-6.2-astra"
+      },
+      "human_author": "Roshan Bhatia <rshnbhatia@gmail.com>"
+    }
+  }
+}
