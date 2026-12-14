@@ -18,39 +18,31 @@ Thanks to @dededecline for the great advice and @kh3dron for making the plate lo
 
 ## Stacked acrylic build
 
-The 64-key version uses split US QWERTY, two thumb Spaces and dedicated arrows. A continuous face covers the Pico and gives probe access to its onboard BOOTSEL button. The ordering guide lists each DXF, acrylic thickness and quantity. [SendCutSend order files and assembly](plate/acrylic/README.md) · [Interactive case review](docs/wraparound-plates.html#acrylic) · [Base and Fn keymap](docs/keymap.html)
+A 1.6 mm switch plate, a 3 mm face, four 3 mm spacer rings and a solid 3 mm base make up the seven-piece clear acrylic case. The face covers the Pico and provides recessed access to its onboard BOOTSEL button.
 
-## Gallery
+![Assembled clear acrylic case with 9009 keycaps](assets/case.png)
 
-<details open>
-<summary>PCB</summary>
+[SendCutSend order files and assembly](plate/acrylic/README.md) · [Interactive case viewer](docs/wraparound-plates.html#acrylic) · [OpenSCAD model](case/case.scad) · [3D assembly STL](case/case.stl)
 
-### Front
-<img src="./assets/pcb_front.png" width="800">
+To rotate the model on GitHub, open the assembly STL. For the exploded view and keymap, open the HTML files from a local checkout in your browser.
 
-### Back
-<img src="./assets/pcb_back.png" width="800">
+## Layout and switch plate
 
-### Traces
-<img src="./assets/pcb_traces.png" width="800">
-</details>
+The PCB has 80 switch positions. The plate exposes 64 for split US QWERTY, with two thumb Spaces, a left-thumb Fn key and dedicated arrows. [Explore the base and Fn layers](docs/keymap.html)
 
-<details open>
-<summary>Layout</summary>
+![64-key base layout](assets/layout.png)
 
-<img src="./assets/layout.png" width="800">
-</details>
+![Clear switch plate with 64 openings, eight mounting holes and a central Pico cutout](assets/plate.png)
 
-<details open>
-<summary>Plate</summary>
+## PCB
 
-<img src="./assets/plate.png" width="800">
-</details>
+<details>
+<summary>Front, back and traces</summary>
 
-<details open>
-<summary>Case</summary>
+![PCB front](assets/pcb_front.png)
+![PCB back](assets/pcb_back.png)
+![PCB traces](assets/pcb_traces.png)
 
-<img src="./assets/case.png" width="800">
 </details>
 
 ---

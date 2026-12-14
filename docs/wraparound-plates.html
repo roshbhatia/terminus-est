@@ -54,7 +54,7 @@ figcaption{padding:10px 18px;background:#f4f2eb;border-top:1px solid var(--line)
 <h2>Support at empty switches</h2><p>SW39 and SW40 sit between the two hands. Their 4 mm unplated holes can guide optional 3 mm insulating pins from the floor to the switch plate if the center flexes. The rings set the height. See PCB fit for both locations.</p>
 <h2>Typing height</h2><p>The body is 19.6 mm before feet and caps. Use four adhesive rubber feet, about 8 mm across and 4 mm tall, 13 mm in from each edge. Check that the fasteners clear the desk, then press each corner and type with the cable plugged in to check for rocking or sliding. <a href="keymap.html#fit">Open the keymap and guide</a></p></section>
 <details id="metalNotes"><summary>Shared dimensions and fabrication notes</summary>
-<p>All three designs use the 68 switch centers in the earlier KLE layout, matched to the KiCad board. The board measures 433.97 × 124.69 mm. These three earlier metal studies use the previous layout. The 12 unused PCB sockets stay covered. The existing printed case fits the v1 rectangular plate and would be replaced by the chosen shell.</p>
+<p>All three designs use the 68 switch centers in the earlier KLE layout, matched to the KiCad board. The board measures 433.97 × 124.69 mm. These three earlier metal studies use the previous layout. The 12 unused PCB sockets stay covered. The original printed enclosure was designed for the v1 rectangular plate.</p>
 <p>Start with 1.50 mm (0.059″) mild steel. Cut, deburr and form before powder coating. The shop’s bend table gives a 1.60 mm effective inside radius and 7.87 mm minimum formed flange for 90° bends at this gauge. Each fold map is a concept drawing. The fabricator must confirm reliefs, punch access, bend order and developed lengths.</p>
 <p>Use a coated coupon to establish the raw cut size for a 14 mm finished MX opening and test both latch faces with a Glorious Panda. Trial-fit the actual USB plug, Pico, sockets and supports. Cap colors, controller components and stack heights in the assembled view are illustrative.</p>
 <p class="sources"><a href="../layout/keyboard-layout.json">Layout</a><a href="../pcb/kicad/keyboard.kicad_pcb">PCB</a><a href="../plate/v2/plate.scad">OpenSCAD source</a><a href="https://sendcutsend.com/bending-calculator/">Shop bend table</a><a href="https://sendcutsend.com/blog/how-to-optimize-parts-for-powder-coating/">Coating guide</a></p></details>
@@ -258,6 +258,7 @@ function acrylicModel(){
       svgPath(path2(rect(-10.49,-59.97,10.51,-8.97)),'#698776','#b9cbbb')+
       [-30.9563,30.9562].map((x,i)=>'<circle cx="'+x+'" cy="-9.3862" r="2" fill="#f4d493"/><text x="'+x+'" y="2" text-anchor="middle" font-size="6" fill="white">SW'+(39+i)+'</text>').join('')+'</g>';
   }
+  if(state.mode==='plate')return part('top',0,plate);
   const parts=[];
   for(const x of [-214,214])for(const y of [-74,68])
     parts.push(sheet(circle(x,y,4),[],-plate-5*t-4*gap,'#555851','#3d403a',4));
@@ -270,7 +271,7 @@ function acrylicModel(){
   parts.push(part('top',z,plate));
   const squareHoles=sections.top.slice(1).filter(p=>p.length===4);
   const centers=squareHoles.map(p=>[(p[0][0]+p[2][0])/2,(p[0][1]+p[2][1])/2]);
-  if(state.mode!=='plate')parts.push(part('face',exploded?77:t,t));
+  parts.push(part('face',exploded?77:t,t));
   if(state.mode==='built'&&up){
     const depth=([x,y])=>x*Math.sin(state.yaw)+y*Math.cos(state.yaw);
     parts.push(centers.sort((a,b)=>depth(a)-depth(b)).map(([x,y])=>keycap(x,y)).join(''));

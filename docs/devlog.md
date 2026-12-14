@@ -64,3 +64,8 @@ Got answers from Dani:
 ### 10/16/2025
 
 Everything is here! After looking at the layout a bit and pretending to type, I've realized my layout is a little silly. I'm removing the bottom three keys in the thumb clusters and the bottom two keys on either side of the board (just going to hide them with the plate). I've also decided to reorder the plate, but this time powder coated, along with a 3d printed case that will be nicer to look at.
+
+
+### 12/14/2026
+
+The current case uses seven clear acrylic pieces and a 64-key plate for the existing PCB. The top face covers the Pico with one recessed hole for BOOTSEL. The case model, plate drawing and keymap are linked from the [build overview](../README.md#stacked-acrylic-build). The [order guide](../plate/acrylic/README.md) lists stock thicknesses and quantities.

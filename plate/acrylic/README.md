@@ -31,12 +31,12 @@ Try the assembled plate first. If it flexes in the middle, SW39 and SW40 are a s
 
 A single 3.2 mm hole in the face lines up with the stock Pico’s BOOTSEL button, 3.5 mm left of the module centerline and 12 mm from its USB-end board edge. The switch plate clears the Pico beneath it. Use a blunt 2 mm insulated probe through the face. Hold BOOTSEL while connecting USB to enter the bootloader. Disconnect and reconnect USB to restart normally. [Raspberry Pi Pico mechanical drawing, figure 3](https://datasheets.raspberrypi.com/pico/pico-datasheet.pdf#page=7)
 
-## Rebuild the drawings
+## Rebuild the drawings and assembly
 
-From the repository root, run the commands below in the project Nix shell with OpenSCAD on PATH. The first command updates the switch centers from KLE. The second exports cut contours from the OpenSCAD model, validates their closure and nesting, writes millimeter DXFs and regenerates the browser profiles.
+From the repository root, run the commands below in the project Nix shell with OpenSCAD on PATH. The first command updates the switch centers from KLE. The second exports cut contours from the OpenSCAD model, validates their closure and nesting, writes millimeter DXFs and regenerates the browser profiles. The last command rebuilds the [assembly STL](../../case/case.stl), including the reference feet. The STL represents the external shape of the assembled stack. Use the individual DXFs to order laser-cut sheets.
 
 ```sh
 task plate:generate
 uv run plate/acrylic/export.py
-openscad plate/acrylic/stack.scad
+openscad --export-format binstl -o case/case.stl case/case.scad
 ```
