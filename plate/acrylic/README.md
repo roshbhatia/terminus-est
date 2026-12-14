@@ -1,6 +1,6 @@
 # Stacked acrylic keyboard
 
-Use these DXFs to quote the 64-key Terminus Est case. The switch plate, spacer rings and solid floor measure **454 × 168 mm with 6 mm corner radii**. The body is **19.58 mm** high before feet and caps (about 23.6 mm with 4 mm feet). The board drops into the four rings from above. The closest gap between the released KiCad board outline and a ring is 2.4 mm nominal. All seven pieces use clear acrylic. The corner radii are in plan view, and the laser-cut sheet edges remain square in cross-section. [Case review](../../docs/wraparound-plates.html#acrylic) · [PCB fit](../../docs/wraparound-plates.html#pcb-fit) · [Underside](../../docs/wraparound-plates.html#underside) · [Keymap and printable thumb guide](../../docs/keymap.html#fit)
+Use these DXFs to quote the 64-key Terminus Est case. The switch plate, spacer rings and solid floor measure **454 × 168 mm with 6 mm corner radii**. The body is **19.58 mm** high before feet and caps (about 23.6 mm with 4 mm feet). The board drops into the four rings from above. The closest gap between the released KiCad board outline and a ring is 2.4 mm nominal. All seven pieces use clear acrylic. The corner radii are in plan view, and the laser-cut sheet edges remain square in cross-section. [Case assembly](../../case/case.stl) · [Keymap and printable thumb guide](../../docs/keymap.html#fit)
 
 ## Order at SendCutSend
 
@@ -25,7 +25,7 @@ The one-order build uses the nominal 14.00 mm switch openings. The coupon is ava
 
 ### Optional support at empty switch sites
 
-Try the assembled plate first. If it flexes in the middle, SW39 and SW40 are a symmetric pair under the solid center, about 31 mm either side of center. Each has a 4 mm unplated center bore. Check the installed hot-swap socket leaves that bore clear. Trial two smooth 3 mm insulating rods vertically through those bores, seated on the floor and just shy of the switch plate. Trim to the measured internal height with a small unloaded gap (start with 0.2 mm). Secure the rods upright to the floor with an acrylic-compatible foot or adhesive after the trial. The rods stop plate deflection while the PCB holes guide them laterally. Keep the rods free of socket contacts and avoid preloading the PCB. [PCB fit view](../../docs/wraparound-plates.html#pcb-fit)
+Try the assembled plate first. If it flexes in the middle, SW39 and SW40 are a symmetric pair under the solid center, about 31 mm either side of center. Each has a 4 mm unplated center bore. Check the installed hot-swap socket leaves that bore clear. Trial two smooth 3 mm insulating rods vertically through those bores, seated on the floor and just shy of the switch plate. Trim to the measured internal height with a small unloaded gap (start with 0.2 mm). Secure the rods upright to the floor with an acrylic-compatible foot or adhesive after the trial. The rods stop plate deflection while the PCB holes guide them laterally. Keep the rods free of socket contacts and avoid preloading the PCB.
 
 ## Onboard button access
 
@@ -33,10 +33,4 @@ A single 3.2 mm hole in the face lines up with the stock Pico’s BOOTSEL button
 
 ## Rebuild the drawings and assembly
 
-From the repository root, run the commands below in the project Nix shell with OpenSCAD on PATH. The first command updates the switch centers from KLE. The second exports cut contours from the OpenSCAD model, validates their closure and nesting, writes millimeter DXFs and regenerates the browser profiles. The last command rebuilds the [assembly STL](../../case/case.stl), including the reference feet. The STL represents the external shape of the assembled stack. Use the individual DXFs to order laser-cut sheets.
-
-```sh
-task plate:generate
-uv run plate/acrylic/export.py
-openscad --export-format binstl -o case/case.stl case/case.scad
-```
+Run `task artifacts:generate` from the repository root in the project Nix shell. This updates the switch centers from KLE, exports the millimeter DXFs from OpenSCAD, checks the contours, rebuilds the [assembly STL](../../case/case.stl) and regenerates the gallery and keymap. The STL includes the reference feet. Use the individual DXFs to order laser-cut sheets.

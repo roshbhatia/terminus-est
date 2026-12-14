@@ -4,7 +4,6 @@
 # ///
 """Export the OpenSCAD profiles as closed, millimetre-scale SendCutSend DXFs."""
 
-import json
 from math import dist
 from pathlib import Path
 import subprocess
@@ -39,7 +38,6 @@ def export(part, contour_count, temp_dir):
     doc = ezdxf.new("R2010", units=units.MM)
     doc.header["$MEASUREMENT"] = 1
     drawing = doc.modelspace()
-    preview = []
     for loop in [outside, *holes]:
         points = list(loop.coords)[:-1]
         if len(points) == 64:  # OpenSCAD tessellates the round mounting and tool holes.
@@ -49,25 +47,14 @@ def export(part, contour_count, temp_dir):
             if max(abs(dist(p, center) - radius) for p in points) > 0.001:
                 raise ValueError(f"{part}: unexpected noncircular hole")
             drawing.add_circle(center, radius)
-            preview.append([center[0], -center[1], radius])
         else:
             drawing.add_lwpolyline(points, close=True)
-            preview.append([[x, -y] for x, y in points])
     doc.saveas(ROOT / "sendcutsend" / f"{part}.dxf")
-    return preview
 
 
 if __name__ == "__main__":
     ezdxf.options.write_fixed_meta_data_for_testing = True
     (ROOT / "sendcutsend").mkdir(exist_ok=True)
     with TemporaryDirectory() as tmp:
-        profiles = {
-            name: export(name, count, Path(tmp)) for name, count in PARTS.items()
-        }
-    # The HTML reviewer opens offline and uses the same contours as the order files.
-    (ROOT / "profiles.js").write_text(
-        "// Generated from stack.scad by export.py. XY in mm, Y toward the typist.\n"
-        + "const acrylicProfiles = "
-        + json.dumps(profiles, separators=(",", ":"))
-        + ";\n"
-    )
+        for name, count in PARTS.items():
+            export(name, count, Path(tmp))

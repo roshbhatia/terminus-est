@@ -58,6 +58,7 @@ tasks:
 
   firmware:flash:
     desc: Copy firmware configuration to CIRCUITPY drive
+    deps: [keymap:generate]
     cmds:
       - |
         echo "Checking for CIRCUITPY drive..."
@@ -118,3 +119,22 @@ tasks:
     desc: Generate plate.scad from keyboard-layout.json
     cmds:
       - python3 plate/v2/kle-to-openscad.py
+
+  keymap:generate:
+    desc: Compile the YAML assignments for KMK and the browser
+    cmds:
+      - uv run scripts/keymap.py
+
+  docs:generate:
+    desc: Generate the keymap, pinout and README illustrations
+    cmds:
+      - task: keymap:generate
+      - uv run scripts/render.py
+
+  artifacts:generate:
+    desc: Rebuild the cut files, assembly STL, firmware map and documentation
+    cmds:
+      - task: plate:generate
+      - uv run plate/acrylic/export.py
+      - openscad --hardwarnings --export-format binstl -o case/case.stl case/case.scad
+      - task: docs:generate

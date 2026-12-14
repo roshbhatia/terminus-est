@@ -6,6 +6,8 @@ pkgs.mkShell {
     python3
     uv
     black
+    librsvg
+    openscad
   ];
 
   shellHook = ''

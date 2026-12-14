@@ -1,8 +1,8 @@
+# Generated from layout/keymap.yaml by task keymap:generate.
 from kmk.keys import KC
 
 
 def build_keymap():
-    # The scanner visits PCB columns 0–9, then 12–21. Columns 10 and 11 have no pins.
     base = [
         # R0
         [
