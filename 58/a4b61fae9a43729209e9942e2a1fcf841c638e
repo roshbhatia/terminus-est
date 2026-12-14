@@ -1,0 +1,35 @@
+README.md
+  s_6c739e7099a8fd::t_f900dc695addc4 21,23,25,27,29,31,33,35,37,39-40,42-44
+case/case.scad
+  s_6c739e7099a8fd::t_df80942214db8e 1-2
+docs/devlog.md
+  s_3631e26a5393f1::t_9b42c0d7acdd98 67-71
+docs/wraparound-plates.html
+  s_3631e26a5393f1::t_f172eaa100dcad 57,261,274
+plate/acrylic/README.md
+  s_3631e26a5393f1::t_cd164988272616 34,36,41
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "58a4b61fae9a43729209e9942e2a1fcf841c638e",
+  "prompts": {},
+  "sessions": {
+    "s_3631e26a5393f1": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a232a1-3ce1-7d10-aba0-a14ba70f35bc",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "Roshan Bhatia <rshnbhatia@gmail.com>"
+    },
+    "s_6c739e7099a8fd": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a251b6-2953-74b0-b343-a3b21a43d048",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "Roshan Bhatia <rshnbhatia@gmail.com>"
+    }
+  }
+}
